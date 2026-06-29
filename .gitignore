@@ -4,3 +4,8 @@ __pycache__/
 .envrc
 .tmp
 .env
+01-agentic-rag/*
+
+02-vector-search/models/
+02-vector-search/pyproject.toml
+02-vector-search/uv.lock
