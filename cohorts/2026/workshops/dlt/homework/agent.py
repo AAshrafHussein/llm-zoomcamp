@@ -1,9 +1,10 @@
 from dataclasses import dataclass
-
+import logfire
 from minsearch import Index
 from pydantic_ai import Agent, RunContext
 
-
+logfire.configure()
+logfire.instrument_pydantic_ai()
 # --------------------------------------------------------------------------- #
 # Instructions
 # --------------------------------------------------------------------------- #
@@ -63,7 +64,7 @@ class SearchDeps:
 #   - tools are registered with @faq_agent.tool (no manual JSON schema)
 #   - the loop is built into run_sync() — we call it and get the answer back
 faq_agent = Agent(
-    'openai:gpt-5.4-mini',
+    'ollama:gemma4',
     deps_type=SearchDeps,
     instructions=INSTRUCTIONS,
 )

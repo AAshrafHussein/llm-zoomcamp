@@ -1,0 +1,17 @@
+# put your configuration values here
+
+[runtime]
+log_level="WARNING"  # the system log level of dlt
+http_show_error_body = true
+# use the dlthub_telemetry setting to enable/disable anonymous usage data reporting, see https://dlthub.com/docs/reference/telemetry
+dlthub_telemetry = true
+
+# Non-secret Logfire source config.
+# Edit ``sql`` to change which records the pipeline pulls.
+workspace_id = "0cc317b6-6fe7-4763-aa9d-cbd7eec359bb"
+organization_id = "6d508e93-86e6-4457-a870-4ee44d56c96e"
+[sources.logfire]
+sql = "SELECT * FROM records WHERE created_at > now() - interval '1 hour' LIMIT 100"
+
+[workspace.settings]
+name = "playground"
